@@ -1,62 +1,74 @@
-import { Component } from '@angular/core';
-import { DatePipe, UpperCasePipe} from '@angular/common';
+import { Component, signal, computed, effect } from '@angular/core';
+import { DatePipe, UpperCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-user',
   imports: [DatePipe, UpperCasePipe],
   templateUrl: './user.html',
-  styleUrl: './user.css'
+  styleUrl: './user.css',
 })
 export class User {
-
-  name = 'Houssaine';
+  name = signal('Houssaine');
   disabled = true;
 
+  tasks = signal([
+    { id: 1, title: 'Lire le cours', dueDate: '2026-11-15', done: false },
+    { id: 2, title: 'Faire l exercice', dueDate: '2026-11-20', done: true },
+    { id: 3, title: 'Réviser Angular', dueDate: '2026-11-25', done: false },
+  ]);
+
+  newTitle = signal('');
+  editIndex = signal(-1);
+  nextId = 4;
+
+  canAdd = computed(() => this.newTitle().trim() !== '');
+  doneCount = computed(() => this.tasks().filter((t) => t.done).length);
+
+  constructor() {
+    effect(() => {
+      console.log('Typing:', this.newTitle());
+    });
+  }
+
   rename() {
-    this.name = 'Houssaïn';
+    this.name.set('Houssaïn');
   }
 
   delete() {
-    this.name = '';
+    this.name.set('');
   }
-  tasks = [
-    { id: 1, title: 'Lire le cours', dueDate: '2026-11-15', done: false },
-    { id: 2, title: 'Faire l exercice', dueDate: '2026-11-20', done: true },
-    { id: 3, title: 'Réviser Angular', dueDate: '2026-11-25', done: false }
-  ];
 
   changeDate(task: any, event: Event) {
-    task.dueDate = (event.target as HTMLInputElement).value;
+    const date = (event.target as HTMLInputElement).value;
+    this.tasks.update((arr) => arr.map((t) => (t.id === task.id ? { ...t, dueDate: date } : t)));
   }
-
-  editIndex = -1;
-  nextId = 4;
 
   addTask(title: string, dueDate: string) {
     if (title.trim() === '') return;
-    this.tasks.push({ id: this.nextId, title: title, dueDate: dueDate, done: false });
+    this.tasks.update((arr) => [...arr, { id: this.nextId, title, dueDate, done: false }]);
     this.nextId++;
+    this.newTitle.set('');
   }
 
   deleteFirst() {
-    this.tasks.shift();
+    this.tasks.update((arr) => arr.slice(1));
   }
 
   deleteLast() {
-    this.tasks.pop();
+    this.tasks.update((arr) => arr.slice(0, -1));
   }
 
   removeTask(index: number) {
-    this.tasks.splice(index, 1);
+    this.tasks.update((arr) => arr.filter((t, i) => i !== index));
   }
 
   editTask(index: number) {
-    this.editIndex = index;
+    this.editIndex.set(index);
   }
 
   saveTask(index: number, event: Event) {
-    this.tasks[index].title = (event.target as HTMLInputElement).value;
-    this.editIndex = -1;
+    const value = (event.target as HTMLInputElement).value;
+    this.tasks.update((arr) => arr.map((t, i) => (i === index ? { ...t, title: value } : t)));
+    this.editIndex.set(-1);
   }
-
 }

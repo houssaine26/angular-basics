@@ -1,5 +1,5 @@
 <div class="card">
-  <h1>Name : {{ name }}</h1>
+  <h1>Name : {{ name() }}</h1>
 
   <div class="buttons">
     <button class="btn rename" (click)="rename()">Rename</button>
@@ -7,26 +7,31 @@
   </div>
 
   <h2>Liste des tâches</h2>
+  <p>Done: {{ doneCount() }}</p>
 
   <div class="add">
-    <input #titleInput class="add-title" placeholder="Nouvelle tâche" />
+    <input class="add-title" placeholder="Nouvelle tâche"
+           [value]="newTitle()"
+           (input)="newTitle.set($any($event.target).value)" />
     <input #dateInput type="date" />
     <button class="btn rename"
-            (click)="addTask(titleInput.value, dateInput.value); titleInput.value = ''">
+            [disabled]="!canAdd()"
+            (click)="addTask(newTitle(), dateInput.value)">
       Ajouter
     </button>
   </div>
+
   <div class="buttons">
-    <button class="btn delete" (click)="deleteFirst()" [disabled]="tasks.length === 0">Supprimer le premier</button>
-    <button class="btn delete" (click)="deleteLast()" [disabled]="tasks.length === 0">Supprimer le dernier</button>
+    <button class="btn delete" (click)="deleteFirst()" [disabled]="tasks().length === 0">Supprimer le premier</button>
+    <button class="btn delete" (click)="deleteLast()" [disabled]="tasks().length === 0">Supprimer le dernier</button>
   </div>
 
   <ul class="tasks">
-    @for (task of tasks; track task.id; let i = $index, first = $first) {
+    @for (task of tasks(); track task.id; let i = $index, first = $first) {
       <li class="task">
         <span class="id">{{ i + 1 }}</span>
 
-        @if (editIndex === i) {
+        @if (editIndex() === i) {
           <input class="edit-input" [value]="task.title"
                  (keyup.enter)="saveTask(i, $event)" (blur)="saveTask(i, $event)" />
         } @else {
