@@ -1,2 +1,24 @@
-<app-user />
-<app-cart />
+<div class="layout">
+  <header>
+    <h1>{{ title() }}</h1>
+    <div class="panier">
+      <app-cart />
+    </div>
+  </header>
+
+  <aside>
+    <h3>Catégories</h3>
+    <ul>
+      <li>Audio</li>
+      <li>Souris</li>
+      <li>Claviers</li>
+      <li>Accessoires</li>
+    </ul>
+  </aside>
+
+  <main>
+    <app-catalogue />
+  </main>
+
+  <footer>© 2026 Boutique</footer>
+</div>

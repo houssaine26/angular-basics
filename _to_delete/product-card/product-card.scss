@@ -1,0 +1,18 @@
+.product {
+  padding: 16px;
+  background: #f5f0fc;
+  border-radius: 10px;
+  text-align: center;
+
+  h3 { margin: 0 0 8px; }
+  .price { color: #666; margin: 0 0 12px; }
+
+  button {
+    border: none;
+    background: #9b2cf2;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+}

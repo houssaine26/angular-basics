@@ -1,1 +1,8 @@
-<p>catalogue works!</p>
+<div class="catalogue">
+  <h2>Catalogue</h2>
+  <div class="grid">
+    @for (p of produits(); track p.id) {
+      <app-produit-card [produit]="p" (ajout)="ajouter($event)" />
+    }
+  </div>
+</div>

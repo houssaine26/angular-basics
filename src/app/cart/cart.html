@@ -1,34 +1,19 @@
 <div class="card">
-  <h2>Produits</h2>
-  <ul class="products">
-    @for (p of products; track p.id) {
-      <li>
-        <span>{{ p.name }} — {{ p.price | currency:'EUR' }}</span>
-        <button class="btn add" (click)="addToCart(p)">Ajouter</button>
-      </li>
-    }
-  </ul>
+  <h2>Panier ({{ panier.nombre() }})</h2>
 
-  <h2>Panier ({{ totalItems() }})</h2>
-
-  @if (isEmpty()) {
+  @if (panier.nombre() === 0) {
     <p class="empty">Le panier est vide</p>
   } @else {
     <ul class="items">
-      @for (item of cart(); track item.product.id) {
+      @for (p of panier.articles(); track $index) {
         <li>
-          <span>{{ item.product.name }}</span>
-          <div class="qty">
-            <button (click)="decrease(item.product.id)">−</button>
-            <span>{{ item.qty }}</span>
-            <button (click)="addToCart(item.product)">+</button>
-          </div>
-          <span>{{ item.product.price * item.qty | currency:'EUR' }}</span>
-          <button class="remove" (click)="remove(item.product.id)">✕</button>
+          <span>{{ p.nom }}</span>
+          <span>{{ p.prix | currency: 'EUR' }}</span>
+          <button class="remove" (click)="panier.retirer($index)">✕</button>
         </li>
       }
     </ul>
-    <p class="total">Total : {{ totalPrice() | currency:'EUR' }}</p>
-    <button class="btn clear" (click)="clear()">Vider le panier</button>
+    <p class="total">Total : {{ panier.total() | currency: 'EUR' }}</p>
+    <button class="btn clear" (click)="panier.vider()">Vider le panier</button>
   }
 </div>

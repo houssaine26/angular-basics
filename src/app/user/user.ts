@@ -1,10 +1,11 @@
-import { Component, signal, computed, effect } from '@angular/core';
+import { Component, signal, computed, effect, ChangeDetectionStrategy } from '@angular/core';
 import { DatePipe, UpperCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-user',
   imports: [DatePipe, UpperCasePipe],
   templateUrl: './user.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './user.css',
 })
 export class User {

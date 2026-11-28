@@ -1,13 +1,16 @@
-import { Component, signal } from '@angular/core';
-import { User } from './user/user';
+import { Component, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Cart } from './cart/cart';
+import { Catalogue } from './catalogue/catalogue';
+import { Panier } from './panier.service';
 
 @Component({
   selector: 'app-root',
-  imports: [User, Cart],
+  imports: [Catalogue, Cart],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('my-app');
+  protected readonly title = signal('Boutique');
+  panier = inject(Panier);
 }

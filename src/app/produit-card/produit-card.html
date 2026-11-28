@@ -1,0 +1,5 @@
+<div class="produit">
+  <h3>{{ produit().nom }}</h3>
+  <p class="prix">{{ produit().prix | currency: 'EUR' }}</p>
+  <button (click)="ajout.emit(produit())">Ajouter</button>
+</div>
