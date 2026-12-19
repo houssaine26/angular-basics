@@ -53,3 +53,25 @@ footer {
   background: #333;
   color: #ccc;
 }
+
+nav {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: background 0.2s;
+}
+
+nav a:hover { background: rgba(255, 255, 255, 0.2); }
+
+nav a.actif {
+  background: #fff;
+  color: #9b2cf2;
+  font-weight: bold;
+}

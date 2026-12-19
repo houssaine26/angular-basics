@@ -1,6 +1,13 @@
 <div class="layout">
   <header>
-    <h1>{{ title() }}</h1>
+    <div class="gauche">
+      <h1>{{ title() }}</h1>
+      <nav>
+        <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+        <a routerLink="/catalogue" routerLinkActive="actif">Catalogue</a>
+        <a routerLink="/formulaire" routerLinkActive="actif">Formulaire</a>
+      </nav>
+    </div>
     <div class="panier">
       <app-cart />
     </div>
@@ -17,7 +24,7 @@
   </aside>
 
   <main>
-    <app-catalogue />
+    <router-outlet />
   </main>
 
   <footer>© 2026 Boutique</footer>

@@ -1,0 +1,40 @@
+.contact {
+  max-width: 480px;
+  margin: 24px auto 0;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  h2 {
+    margin: 0 0 4px;
+    color: #9b2cf2;
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  input {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus {
+      border-color: #9b2cf2;
+      box-shadow: 0 0 0 3px rgba(155, 44, 242, 0.15);
+    }
+  }
+
+  p {
+    margin: 0;
+    padding: 8px 12px;
+    background: #f5f0fc;
+    border-radius: 8px;
+    color: #444;
+  }
+}

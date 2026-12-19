@@ -1,0 +1,12 @@
+<div class="contact">
+  <h2>Formulaire</h2>
+
+  <!-- 1. Champ simple : signal + [(ngModel)] -->
+  <input [(ngModel)]="nom" placeholder="Nom" />
+
+  <!-- 2. Composant enfant : model() + [( )] -->
+  <app-champ-email [(value)]="email" />
+
+  <p>Nom : {{ nom() }}</p>
+  <p>Email : {{ email() }}</p>
+</div>
