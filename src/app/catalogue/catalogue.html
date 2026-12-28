@@ -1,5 +1,10 @@
 <div class="catalogue">
-  <h2>Catalogue</h2>
+  <header>
+    <h2>Catalogue</h2>
+    <!-- Données lues depuis le service Panier (injection de dépendances) -->
+    <span class="badge">🛒 {{ panier.nombre() }} article(s) · {{ panier.total() | currency: 'EUR' }}</span>
+  </header>
+
   <div class="grid">
     @for (p of produits(); track p.id) {
       <app-produit-card [produit]="p" (ajout)="ajouter($event)" />
