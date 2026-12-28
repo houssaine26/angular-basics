@@ -1,0 +1,9 @@
+.card {
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  background: #f5f0fc;
+  border-radius: 10px;
+}
+
+h3 { margin: 0 0 4px; color: #9b2cf2; }
+.email { margin: 0 0 4px; color: #555; }
