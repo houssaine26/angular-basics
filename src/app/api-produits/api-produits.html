@@ -1,0 +1,21 @@
+<div class="api">
+  <h2>Produits depuis l'API</h2>
+  <p class="source">Source : dummyjson.com/products</p>
+
+  @if (chargement()) {
+    <p>Chargement...</p>
+  } @else if (erreur()) {
+    <p class="erreur">{{ erreur() }}</p>
+  } @else {
+    <div class="grid">
+      @for (p of produits(); track p.id) {
+        <div class="item">
+          <img [src]="p.thumbnail" [alt]="p.title" />
+          <h3>{{ p.title }}</h3>
+          <p class="cat">{{ p.category }}</p>
+          <p class="prix">{{ p.price | currency: 'USD' }}</p>
+        </div>
+      }
+    </div>
+  }
+</div>
